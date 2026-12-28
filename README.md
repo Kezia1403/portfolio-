@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 # Kezia Sara Kuriakose: Portfolio
 
 Personal portfolio of a B.Tech CSE (Data Science) student seeking Data Analyst and Data Science internships.
@@ -54,3 +55,6 @@ _To be added after the build._
 
 ## Repository
 Author: [Kezia1403](https://github.com/Kezia1403). Repository URL: _to be added once created._
+=======
+# portfolio-
+>>>>>>> f4edfc8ece8d1ca28ac96daa25c7bba17acd791c
