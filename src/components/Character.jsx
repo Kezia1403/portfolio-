@@ -1,10 +1,14 @@
 import { useEffect, useRef } from 'react';
 
 // Original illustration. Layers move by different amounts so the head appears to turn.
+const LABEL = 'Illustration of a young woman with a laptop, surrounded by small data charts.';
+
 export default function Character() {
+  // Some phone browsers repaint inline drawings in their forced dark mode, so touch screens get a picture.
+  const touch = matchMedia('(pointer: coarse)').matches;
   const root = useRef(null);
   useEffect(() => {
-    if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    if (touch || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
     const svg = root.current;
     const layers = [...svg.querySelectorAll('[data-layer]')];
     let tx = 0, ty = 0, x = 0, y = 0, vx = 0, vy = 0, raf = 0;
@@ -64,6 +68,8 @@ export default function Character() {
       </g>
     </g>
   );
+
+  if (touch) return <img className="character" src="/images/character.png" width="900" height="990" alt={LABEL} />;
 
   return (
     <svg ref={root} className="character" viewBox="0 0 600 660" role="img" aria-label="Illustration of a young woman with a laptop, surrounded by small data charts. Her head follows your cursor.">
